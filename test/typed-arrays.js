@@ -99,6 +99,22 @@ for (const TypedArray of [Uint8Array, Uint16Array, Uint32Array, Uint8ClampedArra
       it('truncates array values longer than truncate (1)', () => {
         expect(inspect(new TypedArray([1, 2, 3]), { truncate: 1 })).to.equal(`${TypedArray.name}[ …(3) ]`)
       })
+
+      it('counts the omitted items, whatever their values are', () => {
+        const name = TypedArray.name
+        expect(inspect(new TypedArray([9, 0, 7]), { truncate: 1 })).to.equal(`${name}[ …(3) ]`)
+        expect(inspect(new TypedArray([9, 0, 7, 5, 6]), { truncate: name.length + 11 })).to.equal(`${name}[ 9, …(4) ]`)
+      })
+
+      it('truncates when an item is equal to the array length', () => {
+        const name = TypedArray.name
+        expect(inspect(new TypedArray([5, 5, 5, 5, 5]), { truncate: name.length + 11 })).to.equal(`${name}[ 5, …(4) ]`)
+      })
+
+      it('shows the last item when it fits', () => {
+        const name = TypedArray.name
+        expect(inspect(new TypedArray([1, 255]), { truncate: name.length + 11 })).to.equal(`${name}[ 1, 255 ]`)
+      })
     })
 
     describe('non-integer properties', () => {
