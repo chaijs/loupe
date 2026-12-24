@@ -39,8 +39,8 @@ export default function inspectTypedArray(array: TypedArray, options: Options): 
       i === array.length - 1 ? '' : ', '
     }`
     options.truncate -= string.length
-    if (array[i] !== array.length && options.truncate <= 3) {
-      output += `${truncator}(${array.length - array[i] + 1})`
+    if (i !== array.length - 1 && options.truncate <= 3) {
+      output += `${truncator}(${array.length - i})`
       break
     }
     output += string
