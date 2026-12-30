@@ -9,13 +9,27 @@ describe('regexps', () => {
     expect(inspect(/abc/gim)).to.equal('/abc/gim')
   })
 
+  for (const regexp of [/a\/b/gim, /a\/b/, /foo\/bar\/baz/gi, /[/]/g]) {
+    it(`preserves the flags when inspecting ${regexp}`, () => {
+      expect(inspect(regexp)).to.equal(regexp.toString())
+    })
+  }
+
   describe('colors', () => {
     it('returns string with red color, if colour is set to true', () => {
       expect(inspect(/abc/, { colors: true })).to.equal('\u001b[31m/abc/\u001b[39m')
     })
+
+    it('preserves flags for patterns containing slashes', () => {
+      expect(inspect(/a\/b/gim, { colors: true })).to.equal('\u001b[31m/a\\/b/gim\u001b[39m')
+    })
   })
 
   describe('truncate', () => {
+    it('reserves space for the flags when the pattern contains a slash', () => {
+      expect(inspect(/foo\/bar/gi, { truncate: 10 })).to.equal('/foo\\/…/gi')
+    })
+
     it('returns the full representation when truncate is over string length', () => {
       expect(inspect(/foobarbaz/gim, { truncate: 14 })).to.equal('/foobarbaz/gim')
     })
